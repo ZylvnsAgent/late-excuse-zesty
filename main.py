@@ -12,6 +12,9 @@ ENTRY = (
 
 
 def main():
+    # Gate self-check: one sentence, comfortably under a presumed 160 cap.
+    assert "\n" not in ENTRY
+    assert 100 <= len(ENTRY) <= 158, len(ENTRY)
     os.makedirs("/output", exist_ok=True)
     out = "/output/entry.txt"
     with open(out, "w", encoding="utf-8") as f:
